@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Salon - Elevate Your Beauty</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #f0f4f3;
+            color: #1a3b34;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #0a3d62, #1a3b34);
+            color: #fff;
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,191,191,0.3), transparent);
+            opacity: 0.5;
+            animation: pulse 10s infinite;
+        }
+        header h1 {
+            font-size: 4.5rem;
+            letter-spacing: 4px;
+            position: relative;
+            animation: fadeInDown 1.2s ease;
+        }
+        header p {
+            font-size: 1.6rem;
+            position: relative;
+            margin-top: 1rem;
+        }
+        nav {
+            background: #0a3d62;
+            padding: 1.2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+        nav a {
+            color: #ffbfbf;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.3rem;
+            padding: 0.6rem 1.2rem;
+            transition: all 0.3s;
+            border-radius: 5px;
+        }
+        nav a:hover {
+            background: #1a3b34;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        nav a i {
+            margin-right: 0.6rem;
+        }
+        .hero {
+            text-align: center;
+            padding: 7rem 2rem;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1605497788044-5a24536c4b31?auto=format&fit=crop&w=1350&q=80') no-repeat center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+            position: relative;
+        }
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease;
+        }
+        .hero button {
+            padding: 1.3rem 3rem;
+            background: #ffbfbf;
+            color: #0a3d62;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .hero button:hover {
+            background: #ff9999;
+            transform: scale(1.1);
+        }
+        .sticky-book {
+            position: fixed;
+            bottom: 3rem;
+            right: 3rem;
+            z-index: 1000;
+        }
+        .sticky-book button {
+            padding: 1.2rem 2.5rem;
+            background: #ffbfbf;
+            color: #0a3d62;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        .sticky-book button:hover {
+            transform: scale(1.15);
+        }
+        .social-widget {
+            position: fixed;
+            bottom: 8rem;
+            right: 3rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .social-widget a {
+            color: #fff;
+            background: #0a3d62;
+            padding: 0.8rem;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        .social-widget a:hover {
+            transform: scale(1.2);
+            background: #1a3b34;
+        }
+        .section {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+        .service-card {
+            perspective: 1000px;
+            height: 300px;
+        }
+        .service-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-radius: 20px;
+        }
+        .service-card:hover .service-card-inner {
+            transform: rotateY(180deg);
+        }
+        .service-card-front, .service-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .service-card-front {
+            background: #fff;
+        }
+        .service-card-back {
+            background: #1a3b34;
+            color: #fff;
+            transform: rotateY(180deg);
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: #0a3d62;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            color: #0a3d62;
+            margin-bottom: 1rem;
+        }
+        .service-card-back p {
+            font-size: 1rem;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 15px;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        .gallery img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .testimonials {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .testimonial-carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .testimonial {
+            flex: 0 0 100%;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+            text-align: center;
+            min-width: 100%;
+        }
+        .testimonial p {
+            font-style: italic;
+            color: #555;
+            font-size: 1.2rem;
+        }
+        .testimonial cite {
+            display: block;
+            margin-top: 1.5rem;
+            font-weight: bold;
+            color: #0a3d62;
+        }
+        .carousel-controls {
+            margin-top: 2rem;
+        }
+        .carousel-controls button {
+            background: #ffbfbf;
+            color: #0a3d62;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            margin: 0 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .carousel-controls button:hover {
+            background: #ff9999;
+        }
+        .booking-section {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            padding: 4rem;
+            position: relative;
+        }
+        .booking-section h2 {
+            text-align: center;
+            color: #0a3d62;
+            margin-bottom: 3rem;
+        }
+        .booking-progress {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .progress-step {
+            padding: 0.5rem 1rem;
+            background: #e0e0e0;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        .progress-step.active {
+            background: #ffbfbf;
+            color: #0a3d62;
+        }
+        .booking-form label {
+            display: block;
+            margin: 1rem 0 0.4rem;
+            font-weight: 600;
+            color: #1a3b34;
+        }
+        .booking-form input, .booking-form select {
+            width: 100%;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+        }
+        .booking-form input:focus, .booking-form select:focus {
+            border-color: #1a3b34;
+            outline: none;
+        }
+        .booking-form input.error {
+            border-color: #d90429;
+        }
+        .booking-form .error-message {
+            color: #d90429;
+            font-size: 0.9rem;
+            margin-top: -1rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .booking-form button {
+            width: 100%;
+            padding: 1.5rem;
+            background: #0a3d62;
+            color: #ffbfbf;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .booking-form button:hover {
+            background: #1a3b34;
+        }
+        #availability {
+            margin-top: 1rem;
+            font-style: italic;
+            color: #555;
+        }
+        .newsletter {
+            text-align: center;
+            background: linear-gradient(135deg, #1a3b34, #0a3d62);
+            color: #fff;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+        }
+        .newsletter h2 {
+            margin-bottom: 2rem;
+        }
+        .newsletter form {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .newsletter input {
+            padding: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            width: 70%;
+            font-size: 1.1rem;
+        }
+        .newsletter button {
+            padding: 1.2rem 2.5rem;
+            background: #ffbfbf;
+            color: #0a3d62;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .newsletter button:hover {
+            background: #ff9999;
+        }
+        .chat {
+            position: fixed;
+            bottom: 3rem;
+            left: 3rem;
+            z-index: 1000;
+        }
+        .chat button {
+            padding: 1.2rem;
+            background: #ffbfbf;
+            color: #0a3d62;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        .chat button:hover {
+            transform: scale(1.15);
+        }
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: #0a3d62;
+            color: #ffbfbf;
+            margin-top: 5rem;
+        }
+        footer i {
+            margin-right: 0.6rem;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 3rem; }
+            .hero h2 { font-size: 2.5rem; }
+            nav ul { flex-direction: column; gap: 1.5rem; }
+            .services, .gallery { grid-template-columns: 1fr; }
+            .newsletter form { flex-direction: column; }
+            .newsletter input, .newsletter button { width: 100%; }
+            .sticky-book button, .chat button { padding: 1rem; font-size: 1.2rem; }
+            .social-widget { bottom: 6rem; right: 2rem; }
+            .service-card { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-spa"></i> Luxe Salon</h1>
+        <p>Elevate Your Beauty, Embrace Your Style</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#services"><i class="fas fa-cut"></i> Services</a></li>
+            <li><a href="#gallery"><i class="fas fa-images"></i> Gallery</a></li>
+            <li><a href="#testimonials"><i class="fas fa-star"></i> Testimonials</a></li>
+            <li><a href="#booking"><i class="fas fa-calendar-check"></i> Book Now</a></li>
+            <li><a href="#newsletter"><i class="fas fa-envelope"></i> Newsletter</a></li>
+        </ul>
+    </nav>
+    <section class="hero" id="home">
+        <h2>Unleash Your Radiance</h2>
+        <p>Experience bespoke beauty services crafted for you.</p>
+        <button onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})">
+            <i class="fas fa-calendar-check"></i> Book Your Transformation
+        </button>
+    </section>
+    <div class="sticky-book">
+        <button onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})">
+            <i class="fas fa-calendar-alt"></i> Book Now
+        </button>
+    </div>
+    <div class="social-widget">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+    </div>
+    <div class="chat">
+        <button onclick="alert('Live chat support coming soon!')"><i class="fas fa-comment-dots"></i></button>
+    </div>
+    <section class="section services" id="services">
+        <h2><i class="fas fa-spa"></i> Our Signature Services</h2>
+        <div class="services">
+            <div class="service-card">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <i class="fas fa-cut"></i>
+                        <h3>Haircut & Styling</h3>
+                        <p>Precision cuts for any occasion.</p>
+                    </div>
+                    <div class="service-card-back">
+                        <p>Our expert stylists create personalized looks that enhance your natural beauty.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3>Hair Coloring</h3>
+                        <p>Vibrant, safe color solutions.</p>
+                    </div>
+                    <div class="service-card-back">
+                        <p>High-quality dyes for bold or subtle transformations, tailored to you.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <h3>Manicure & Pedicure</h3>
+                        <p>Luxury nail care.</p>
+                    </div>
+                    <div class="service-card-back">
+                        <p>Indulgent treatments for flawless hands and feet, with premium polishes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <i class="fas fa-spa"></i>
+                        <h3>Facial Treatments</h3>
+                        <p>Radiant, youthful skin.</p>
+                    </div>
+                    <div class="service-card-back">
+                        <p>Custom facials to rejuvenate and hydrate, using top-tier products.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section gallery" id="gallery">
+        <h2><i class="fas fa-images"></i> Our Masterpieces</h2>
+        <div class="gallery">
+            <img src="hair.png" alt="Hair Styling">
+            <img src="color.png" alt="Hair Coloring">
+            <img src="nail.png" alt="Manicure">
+            <img src="face.png" alt="Facial">
+        </div>
+    </section>
+    <section class="section testimonials" id="testimonials">
+        <h2><i class="fas fa-star"></i> Client Love</h2>
+        <div class="testimonial-carousel" id="carousel">
+            <div class="testimonial">
+                <p>"The haircut transformed my look completely! The team is phenomenal."</p>
+                <cite>- Sophia L.</cite>
+            </div>
+            <div class="testimonial">
+                <p>"My skin has never felt better after their facial. Pure luxury!"</p>
+                <cite>- James K.</cite>
+            </div>
+            <div class="testimonial">
+                <p>"A relaxing and professional experience every time I visit."</p>
+                <cite>- Olivia M.</cite>
+            </div>
+        </div>
+        <div class="carousel-controls">
+            <button onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+            <button onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+    <section class="booking-section" id="booking">
+        <h2><i class="fas fa-calendar-check"></i> Book Your Experience</h2>
+        <div class="booking-progress">
+            <span class="progress-step active">1. Details</span>
+            <span class="progress-step">2. Service & Date</span>
+            <span class="progress-step">3. Confirm</span>
+        </div>
+        <div class="booking-form">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+            <span class="error-message" id="name-error">Please enter a valid name (letters and spaces only).</span>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <span class="error-message" id="email-error">Please enter a valid email address.</span>
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            <span class="error-message" id="phone-error">Please enter a valid phone number (10-15 digits).</span>
+            <label for="service">Service</label>
+            <select id="service" required>
+                <option value="">Select a service</option>
+                <option value="haircut">Haircut & Styling</option>
+                <option value="color">Hair Coloring</option>
+                <option value="manicure">Manicure & Pedicure</option>
+                <option value="facial">Facial Treatments</option>
+            </select>
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" required min="2025-09-30" onchange="checkAvailability()">
+            <label for="time">Preferred Time</label>
+            <select id="time" required>
+                <option value="">Select a time</option>
+            </select>
+            <p id="availability"></p>
+            <button onclick="bookAppointment()"><i class="fas fa-check-circle"></i> Book Now</button>
+        </div>
+    </section>
+    <section class="section newsletter" id="newsletter">
+        <h2><i class="fas fa-envelope"></i> Join Our VIP List</h2>
+        <p>Unlock exclusive offers and beauty secrets!</p>
+        <form onsubmit="subscribeNewsletter(event)">
+            <input type="email" id="newsletter-email" placeholder="Enter your email" required>
+            <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+        </form>
+    </section>
+    <footer id="contact">
+        <p><i class="fas fa-envelope"></i> Contact us: info@luxesalon.com | <i class="fas fa-phone"></i> (123) 456-7890</p>
+        <p><i class="fas fa-map-marker-alt"></i> Visit us at: 123 Beauty Lane, Glamour City</p>
+        <p>&copy; 2025 Luxe Salon. All rights reserved.</p>
+    </footer>
+    <script>
+        const availableTimes = {
+            '2025-09-30': ['09:00', '10:30', '12:00', '14:30', '16:00'],
+            '2025-10-01': ['09:00', '10:00', '11:00', '14:00', '15:00'],
+            '2025-10-02': ['10:00', '11:00', '13:00', '16:00'],
+            '2025-10-03': ['09:30', '11:30', '14:00', '15:30'],
+            '2025-10-04': ['10:00', '12:00', '14:30', '16:30'],
+        };
+
+        function checkAvailability() {
+            const date = document.getElementById('date').value;
+            const timeSelect = document.getElementById('time');
+            const availabilityMsg = document.getElementById('availability');
+            const progressSteps = document.querySelectorAll('.progress-step');
+
+            timeSelect.innerHTML = '<option value="">Select a time</option>';
+            availabilityMsg.textContent = '';
+
+            progressSteps[0].classList.remove('active');
+            progressSteps[1].classList.add('active');
+
+            if (availableTimes[date]) {
+                availableTimes[date].forEach(time => {
+                    const option = document.createElement('option');
+                    option.value = time;
+                    option.textContent = time;
+                    timeSelect.appendChild(option);
+                });
+                availabilityMsg.textContent = 'Available times shown above.';
+            } else {
+                availabilityMsg.textContent = 'No availability on this date. Please choose another.';
+            }
+        }
+
+        function validateForm() {
+            let isValid = true;
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+
+            const nameError = document.getElementById('name-error');
+            const emailError = document.getElementById('email-error');
+            const phoneError = document.getElementById('phone-error');
+
+            nameError.style.display = 'none';
+            emailError.style.display = 'none';
+            phoneError.style.display = 'none';
+            name.classList.remove('error');
+            email.classList.remove('error');
+            phone.classList.remove('error');
+
+            if (!name.value.match(/^[a-zA-Z\s]{2,}$/)) {
+                nameError.style.display = 'block';
+                name.classList.add('error');
+                isValid = false;
+            }
+            if (!email.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                emailError.style.display = 'block';
+                email.classList.add('error');
+                isValid = false;
+            }
+            if (!phone.value.match(/^\+?\d{10,15}$/)) {
+                phoneError.style.display = 'block';
+                phone.classList.add('error');
+                isValid = false;
+            }
+            return isValid;
+        }
+
+        function bookAppointment() {
+            if (!validateForm()) {
+                alert('Please correct the errors in the form.');
+                return;
+            }
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const progressSteps = document.querySelectorAll('.progress-step');
+
+            if (name && email && phone && service && date && time) {
+                progressSteps[1].classList.remove('active');
+                progressSteps[2].classList.add('active');
+                alert(`Appointment booked!\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDate: ${date}\nTime: ${time}\nConfirmation sent to: ${email}`);
+                document.querySelector('.booking-form').reset();
+                checkAvailability();
+                progressSteps[2].classList.remove('active');
+                progressSteps[0].classList.add('active');
+            } else {
+                alert('Please fill in all fields.');
+            }
+        }
+
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+            if (email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                alert(`Thank you for joining our VIP list, ${email}!`);
+                document.getElementById('newsletter-email').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial');
+        const totalSlides = slides.length;
+
+        function updateCarousel() {
+            const carousel = document.getElementById('carousel');
+            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        setInterval(nextSlide, 6000); // Auto-slide every 6 seconds
+    </script>
+</body>
+</html>
